@@ -1,14 +1,44 @@
-# Seeable website
+# Seeable — website
 
-Seeable Figma plugin-க்கான one-page website. Build step இல்லை, `index.html` + `assets/` மட்டும்.
+The landing page for **Seeable**, a free Figma plugin that checks designs against WCAG 2.2 and fixes issues in one click.
 
-## Publish-க்கு முன் மாற்ற வேண்டியவை
-`index.html` கடைசியில் உள்ள `<script>`-ல் இரண்டு link:
-- `INSTALL_URL`: Figma Community plugin link (இப்போ manifest ID வெச்சு போட்டிருக்கு)
-- `SUPPORT_URL`: உங்க GitHub repo-வோட issues link (`prakashdesignx`-ஐ மாற்றவும்)
+**Live site:** https://prakashdesignx.github.io/seeable/
 
-## GitHub Pages-ல் host பண்ண
-1. GitHub-ல் `seeable` என்று புது public repo உருவாக்கவும்.
-2. இந்த folder-ல் உள்ள எல்லா files-ஐயும் அந்த repo-வில் upload / push பண்ணவும்.
-3. Repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main`, folder: `/ (root)` → Save.
-4. 1–2 நிமிடத்தில் site `https://prakashdesignx.github.io/seeable/`-ல் வரும்.
+## About Seeable
+
+Seeable runs inside Figma and checks any frame for:
+
+- **Text contrast** (1.4.3 / 1.4.6)
+- **Non-text contrast** for borders and icons (1.4.11)
+- **Use of colour** (1.4.1)
+- **Small text** (1.4.4)
+- **Touch target size** (2.5.8 / 2.5.5)
+- **Alt text** for images (1.1.1)
+
+It also includes a vision simulator, one-click fixes, a downloadable report and dark/light themes. It makes no network requests, needs no account, and every feature is free.
+
+## Project structure
+
+```
+index.html        Single-page site (HTML, CSS and JS in one file)
+assets/fonts/     Satoshi web fonts
+assets/img/       Icon, screenshots, social preview image
+assets/video/     Product demo video
+```
+
+There is no build step. Open `index.html` in a browser to preview it locally.
+
+## Configuration
+
+Two links are set at the bottom of `index.html`:
+
+- `INSTALL_URL`: the plugin's Figma Community page
+- `SUPPORT_URL`: where users report issues (this repository's Issues tab)
+
+## Deployment
+
+The site is served by GitHub Pages from the `main` branch (root folder). Any commit to `main` goes live within a minute or two.
+
+## Support
+
+Found a bug or have a suggestion? [Open an issue](https://github.com/prakashdesignx/seeable/issues).
