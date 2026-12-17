@@ -79,10 +79,18 @@ h1 em { font-style: normal; color: var(--lime); }
 .frame video, .frame img { width: 100%; border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; background: #111; }
 
 .vwrap { position: relative; }
-.snd { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(15,15,15,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s; }
+.vwrap video { cursor: pointer; }
+.vctl { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+.vbtn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(15,15,15,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text); cursor: pointer; transition: background .15s; }
+.vbtn:hover { background: rgba(30,30,30,.9); }
+.vbtn svg { width: 18px; height: 18px; }
+.bigplay { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 0; background: var(--lime); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 40px -10px rgba(230,246,126,.6); opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity .2s, transform .2s; }
+.bigplay svg { width: 30px; height: 30px; margin-left: 4px; }
+.vwrap.paused .bigplay { opacity: 1; transform: none; pointer-events: auto; }
+.snd { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(15,15,15,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s; }
 .snd:hover { background: rgba(30,30,30,.9); }
 .snd[aria-pressed="true"] { background: var(--lime); color: var(--ink); border-color: var(--lime); }
-@media (max-width: 600px) { .snd { right: 10px; bottom: 10px; height: 34px; font-size: 13px; } }
+@media (max-width: 600px) { .vctl { right: 10px; bottom: 10px; } .snd { height: 34px; font-size: 13px; } .vbtn { width: 34px; height: 34px; } .bigplay { width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
 
 /* rules strip */
 .strip { padding: 64px 0 24px; }
@@ -206,7 +214,8 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-figma" viewBox="0 0 24 24"><path d="M9 3h3v6H9a3 3 0 0 1 0-6zM12 3h3a3 3 0 0 1 0 6h-3zM9 9h3v6H9a3 3 0 0 1 0-6zM15 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM9 15h3v3a3 3 0 1 1-3-3z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5.2-3.2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
   <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
   <symbol id="i-square" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8"/></symbol>
@@ -247,7 +256,7 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
       <p class="lead">Seeable checks your Figma frames against WCAG 2.2: contrast, touch targets, use of colour, alt text and more. It marks each issue on your design and suggests a fix you can apply instantly.</p>
       <div class="cta">
         <a class="btn btn-primary js-install" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-figma"/></svg>Install in Figma<svg class="i go"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="#how"><svg class="i"><use href="#i-play"/></svg>See how it works</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
       <div class="meta">
         <span><svg class="i"><use href="#i-check"/></svg>No account</span>
@@ -259,7 +268,11 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
         <div class="frame">
           <div class="vwrap">
             <video id="demo" src="assets/video/seeable-promo.mp4" poster="assets/img/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Seeable product demo: running a check on a sign-in screen, reviewing findings, the vision simulator, and applying fixes so the score goes from 36 to 100"></video>
-            <button class="snd" id="snd" type="button" aria-pressed="false"><svg class="i"><use href="#i-mute"/></svg><span>Sound on</span></button>
+            <button class="bigplay" id="bigplay" type="button" aria-label="Play video" tabindex="-1"><svg class="i"><use href="#i-play"/></svg></button>
+            <div class="vctl">
+              <button class="vbtn" id="pp" type="button" aria-label="Pause video"><svg class="i"><use href="#i-pause"/></svg></button>
+              <button class="snd" id="snd" type="button" aria-pressed="false"><svg class="i"><use href="#i-mute"/></svg><span>Sound on</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -419,9 +432,23 @@ snd.addEventListener('click', () => {
   snd.querySelector('use').setAttribute('href', on ? '#i-sound' : '#i-mute');
   snd.querySelector('span').textContent = on ? 'Sound off' : 'Sound on';
 });
+const vwrap = demo.closest('.vwrap'), pp = document.getElementById('pp'), bigplay = document.getElementById('bigplay');
+const togglePlay = () => { demo.paused ? demo.play() : demo.pause(); };
+const syncPlay = () => {
+  const p = demo.paused;
+  vwrap.classList.toggle('paused', p);
+  pp.setAttribute('aria-label', p ? 'Play video' : 'Pause video');
+  pp.querySelector('use').setAttribute('href', p ? '#i-play' : '#i-pause');
+};
+demo.addEventListener('click', togglePlay);
+bigplay.addEventListener('click', togglePlay);
+pp.addEventListener('click', togglePlay);
+demo.addEventListener('play', syncPlay);
+demo.addEventListener('pause', syncPlay);
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  demo.removeAttribute('autoplay'); demo.pause(); demo.controls = true; snd.hidden = true;
+  demo.removeAttribute('autoplay'); demo.pause();
 }
+syncPlay();
 </script>
 </body>
 </html>
